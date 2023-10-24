@@ -12,7 +12,7 @@ router.post('/',[
     check('correo').custom( verificarEmail ),
     check('password', "Es obligatorio y debe tener 6 caracteres").isLength({min:6}),
     check('rol',"No es un rol permitido").isIn(['ADMIN_ROLE','USER_ROLE']),
-    check('img').custom(verificarImg),
+    // check('img').custom(verificarImg),
     validarCampos,
 ],nuevo_usuario)
 

@@ -9,8 +9,8 @@ class Server{
         //utilizamos la funcion de express, asignamos el puerto, ponemos los path, llamamos middlewares, routes, y la conecciona mongo db
         this.app = express();
         this.port = process.env.PORT || 8080
-        this.tienda = '/tienda';
-        this.articulos = '/sign'
+        this.User = '/user';
+        this.sign = '/sign'
         this.product = '/product'
 
         this.middlewares();
@@ -23,9 +23,8 @@ class Server{
         this.app.use(express.static('public'));
     }
     routes(){
-        this.app.use(this.tienda,require('../routes/routes'))
-        this.app.use(this.articulos,require('../routes/Sign'))
-        this.app.use(this.product,require('../routes/products'))
+        this.app.use(this.User,require('../routes/routes'))
+        this.app.use(this.sign,require('../routes/Sign'))
     }
     async MongoConnect(){
         await connectDB();

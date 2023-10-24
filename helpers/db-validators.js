@@ -1,7 +1,6 @@
 
 //Schemas
 const User = require('../models/Users');
-const product = require('../models/SchemaProducts')
 //Verifica el email si lo consigue
 const verificarEmail = async(correo='')=>{
     const existeEmail = await User.findOne({correo});

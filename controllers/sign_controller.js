@@ -6,40 +6,44 @@ const {generarJWT} = require('../helpers/generateJWT')
 const sign = async(req=request,res=response)=>{
 
     const {correo,password} = req.body;
+    try {
+        
+        const usuario = await User.findOne({ correo });
+        if ( !usuario ) {
+            return res.status(400).json({
+                msg: 'Usuario / Password no son correctos'
+            });
+        }
 
-    const usuario = await User.findOne({ correo });
-    console.log(usuario.id)
+        // SI el usuario está activo
+        if ( !usuario.estado ) {
+            return res.status(400).json({
+                msg: 'Usuario / Password no son correctos'
+            });
+        }
 
-    
-            //Generar el JWT
-            const token = await generarJWT(usuario.id);
-
-            if ( !usuario ) {
-                return res.status(400).json({
-                    msg: 'Usuario / Password no son correctos'
-                });
-            }
-    
-            // SI el usuario está activo
-            if ( !usuario.estado ) {
-                return res.status(400).json({
-                    msg: 'Usuario / Password no son correctos'
-                });
-            }
-    
-            // Verificar la contraseña
-            const validPassword = bcrypt.compareSync( password, usuario.password );
-            if ( !validPassword ) {
-                return res.status(400).json({
-                    msg: 'Usuario / Password no son correctos'
-                });
-            }
+        // Verificar la contraseña
+        const validPassword = bcrypt.compareSync( password, usuario.password );
+        if ( !validPassword ) {
+            return res.status(400).json({
+                msg: 'Usuario / Password no son correctos'
+            });
+        }
 
 
-            res.json({
-                usuario, 
-                token
-            })
+        // Generar el JWT
+        const token = await generarJWT( usuario.id );
+
+        let nombre = usuario.nombre;
+        
+        res.json({
+            nombre,
+            correo,
+            token
+        })
+    } catch (error) {
+        console.log(error);
+    }
 }
 
 

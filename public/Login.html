@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="css/Login.css">
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Icons+Round"
+      rel="stylesheet"/>
+</head>
+<body>
+  
+    <section class="login-container">
+        <article class="form-container">
+          <div class="intro">
+            <h1>Welcome to The Reserve</h1>
+            <p>Welcome, Please Enter Your details</p>
+          </div>
+  
+          <form onsubmit="return false;" class="form">
+
+            <div class="email-input">
+              <span class="material-icons-round">person</span>
+              <span id="seperator"></span>
+              <div class="input-container">
+                <p class="sub-title">Name</p>
+                <input type="Name" name="Name" id="Name" />
+              </div>
+            </div>
+
+
+            <div class="email-input">
+              <span class="material-icons-round icon-size"> mail_outline </span>
+              <span id="seperator"></span>
+              <div class="input-container">
+                <p class="sub-title">Email Address</p>
+                <input type="email" name="usermail" id="email" />
+              </div>
+            </div>
+  
+            <div class="email-input">
+              <span class="material-icons-round icon-size"> password </span>
+              <span id="seperator"></span>
+              <div class="input-container">
+                <p class="sub-title">Password</p>
+                <input type="password" name="userpass" id="password" />
+              </div>
+            </div>
+
+  
+            <button id="submit" onclick="SubmitInformation()">Continue</button>
+            <div id="loader"></div>
+          </form>
+  
+          <article class="outro">
+            <div class="ending">
+              <p>Or Continue With</p>
+            </div>
+  
+            <div class="socials">
+              <a class="social-btn" href="" id="g-btn"><p>Google</p></a>
+            </div>
+          </article>
+        </article>
+        <article class="login-side-bg"></article>
+      </section>  
+</body>
+<script>
+
+const SubmitInformation = async ()=>
+{
+  document.getElementById('submit').style.display = 'none';
+  document.getElementById('loader').style.display='block';
+
+  const _name = document.getElementById('Name').value;
+  const _email = document.getElementById('email').value;
+  const _password = document.getElementById('password').value;
+
+  const userData = {
+  "nombre": _name,
+  "correo": _email,
+  "password": _password,
+  "rol": "USER_ROLE"
+  };
+  try {
+  const response = await fetch("http://localhost:8080/user", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    mode: "cors",
+    body: JSON.stringify(userData)
+  });
+
+  if (response.ok) {
+    console.log("Good");
+    window.location.href = ("index.html");
+  } else {
+    console.log("Bad");
+  }
+} catch (error) {
+  console.error('Caught error:', error);
+}
+  
+}
+</script>
+</html>
