@@ -35,7 +35,7 @@ header{
 }
 
 .logo img{
-    width: 60px;
+    width: 80px;
 }
 
 .menu{
@@ -55,7 +55,7 @@ header{
 .menu ul li a{
     text-decoration: none;
     font-size: 16px;
-    color: #fff;
+    color: black;
     text-transform: uppercase;
 }
 
@@ -63,13 +63,9 @@ header{
     background: #00ab93;
     padding: 10px 40px;
     border-radius: 50px;
+    color: white;
 }
 
-.selected{
-    background: #00ab93;
-    padding: 10px 40px;
-    border-radius: 50px;
-}
 
 .selected_count{
     background: #00ab14;
@@ -89,13 +85,29 @@ header{
 /*COVER*/
 
 
-.container__cover{
-    width: 100%;
-    height: 800px;
-    background-image: url(../img/Background-page.svg);
-    background-position: right;
-    background-repeat: no-repeat;
+.background-container {
+  /* Ruta a tu imagen de fondo */
+  background-image: url('../img/landing.png');
+
+  /* Ajustar la imagen para que cubra todo el contenedor */
+  background-size: cover;
+
+  /* Posición de la imagen */
+  background-position: center center;
+
+  /* Repetición de la imagen */
+  background-repeat: no-repeat;
+
+  /* Altura y anchura del contenedor (ajusta según tus necesidades) */
+  width: 100%;
+  height: 100vh; /* Esto hará que el contenedor ocupe toda la altura de la ventana del navegador */
 }
+
+.container__cover{
+  width: 100%;
+  height: 800px;
+}
+
 
 .cover{
     max-width: 1200px;
@@ -189,7 +201,7 @@ header{
     }
 
     .menu ul li a{
-        color: #bebebe;
+        color: black;
     }
 
     #selected{
@@ -345,7 +357,7 @@ header{
     width: 100%;
     max-width: 90%;
     margin: auto;
-    padding: 60px 0;
+    padding: 30px 0;
   }
   .card__bx {
     --dark-color: #2e2e2e;
@@ -642,7 +654,7 @@ header{
 }
 @media screen and (max-width: 768px) {
     .blog-slider__content {
-        margin-top: -80px;
+        margin-top: -70px;
         text-align: center;
         padding: 0 30px;
    }
@@ -916,4 +928,129 @@ header{
       border-radius: 10px;
     }
   }
-  
+
+  .cards-container {
+    display: flex; /* Usar Flexbox */
+    flex-wrap: wrap; /* Permitir que las tarjetas se envuelvan en múltiples filas si no hay espacio */
+    justify-content: center; /* Centrar tarjetas horizontalmente */
+    gap: 20px; /* Espacio entre tarjetas */
+    padding: 20px; /* Espaciado alrededor del contenedor */
+}
+
+.personaje {
+    border-radius: 15px;
+    padding: 20px;
+    background-color: #e0e0e0;
+    box-shadow:  10px 10px 15px #d1d1d1, 
+                -10px -10px 15px #ffffff;
+    width: 300px; /* Ancho fijo para tarjetas en pantallas grandes */
+    margin-bottom: 20px; /* Espaciado entre tarjetas en pantallas pequeñas */
+}
+
+.bio {
+    margin-top: 20px;
+}
+
+.bio h3 {
+    margin-bottom: 10px;
+}
+
+.bio ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.bio li {
+    margin-bottom: 5px;
+}
+
+/* Estilos responsivos para pantallas pequeñas */
+@media (max-width: 768px) {
+    .personaje {
+        width: 100%; /* Ancho completo en pantallas pequeñas */
+    }
+}
+
+.personaje > div > div > img{
+  width: 80%;
+  height: 300px;
+  margin-left: 10%;
+}
+
+.personaje:hover {
+  transform: scale(1.05);
+}
+
+
+
+  .tecnicas {
+    display: none;
+    display: flex;
+    flex-direction: column;
+    gap: 20px; /* Espacio entre tarjetas */
+    width: 50%;
+}
+
+.card {
+    display: flex;
+    align-items: center; /* Centrar contenido verticalmente */
+    gap: 20px; /* Espacio entre texto e imagen */
+    padding: 20px;
+    
+}
+
+.card img {
+    width: 40%; /* Ancho fijo para las imágenes */
+    height: auto; /* Mantener proporciones */
+}
+
+/* Estilo para la primera y tercera tarjeta: texto a la izquierda, imagen a la derecha */
+.vision, .valores {
+    flex-direction: row;
+}
+
+/* Estilo para la segunda tarjeta: imagen a la izquierda, texto a la derecha */
+.mision {
+    flex-direction: row-reverse;
+}
+
+
+.mision_ul{
+  display: flex;
+  justify-content: center;
+}
+
+
+.clase_que_centra{
+  display: flex;
+  justify-content: center;
+}
+
+
+.hover_color{
+  height: 100%;
+}
+
+.hover_color:hover {
+  background: #089bc4; /* Cambiado a azul */
+  border-radius: 10px;
+  transition: background 0.3s ease, border-radius 0.3s ease; /* Transición suave al cambiar el color de fondo y el radio del borde */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1); /* Sombra suave para dar un efecto elevado */
+}
+
+
+
+.centrar_valores{
+  display: flex;
+  justify-content: center;
+}
+
+
+.blog-slider{
+  margin-top: 300px;
+  margin-bottom: 0;
+}
+
+#Personajes{
+  margin-top: 0;
+}
